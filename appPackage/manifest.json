@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Contoso (fictional sample)",
+    "websiteUrl": "https://github.com/nbackers/ai-governance-hub",
+    "privacyUrl": "https://github.com/nbackers/ai-governance-hub/blob/main/SECURITY.md",
+    "termsOfUseUrl": "https://github.com/nbackers/ai-governance-hub/blob/main/LICENSE"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "AI Initiative Assistant",
+    "full": "AI Initiative Assistant (sample)"
+  },
+  "description": {
+    "short": "Propose a new AI initiative to Contoso's AI council, find related work, and track its status.",
+    "full": "A Microsoft 365 Copilot agent for business owners who want to use AI. Describe what you want to do and it asks the AI council's intake questions in plain language, shows related initiatives and documents you can already open, and submits the proposal to the AI Governance Hub. The hub's policy engine, not the agent, sets the risk tier, the reviews and the approvers. Sample code, not production ready."
+  },
+  "accentColor": "#0F6CBD",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "aiInitiativeAssistant",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "validDomains": []
+}

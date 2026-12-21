@@ -1,0 +1,57 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Reviewer needed",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${title}",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Initiative", "value": "${initiativeId}" },
+        { "title": "Business unit", "value": "${businessUnit}" },
+        { "title": "Tier", "value": "${tier}" },
+        { "title": "Review", "value": "${reviewType}" },
+        { "title": "Assign by", "value": "${dueBy}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The hub checks independence when you assign: not the sponsor or owner, not in the delivery team, not reporting to them, no declared conflict, and outside the business unit for this review.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "Input.Text",
+      "id": "reviewer",
+      "label": "Reviewer (people picker in the live card)",
+      "maxLength": 120
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Assign",
+      "verb": "aig.assignReviewer",
+      "style": "positive",
+      "data": { "initiativeId": "${initiativeId}" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in the hub",
+      "url": "${hubUrl}"
+    }
+  ]
+}

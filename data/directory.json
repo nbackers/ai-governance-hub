@@ -1,0 +1,34 @@
+{
+  "_note": "Synthetic directory. Names are Microsoft fictional demo personas; all addresses are @contoso.com. Roles are hub roles, not job titles.",
+  "people": [
+    { "upn": "megan.bowen@contoso.com", "displayName": "Megan Bowen", "jobTitle": "Head of Customer Operations", "businessUnit": "Customer Operations", "manager": null, "roles": [] },
+    { "upn": "lee.gu@contoso.com", "displayName": "Lee Gu", "jobTitle": "Complaints Product Owner", "businessUnit": "Customer Operations", "manager": "megan.bowen@contoso.com", "roles": [] },
+    { "upn": "irvin.sayers@contoso.com", "displayName": "Irvin Sayers", "jobTitle": "Contact Centre Manager", "businessUnit": "Customer Operations", "manager": "megan.bowen@contoso.com", "roles": [] },
+    { "upn": "grady.archie@contoso.com", "displayName": "Grady Archie", "jobTitle": "Customer Privacy Analyst", "businessUnit": "Customer Operations", "manager": "megan.bowen@contoso.com", "roles": ["privacy_reviewer"] },
+    { "upn": "christie.cline@contoso.com", "displayName": "Christie Cline", "jobTitle": "Head of Corporate Services", "businessUnit": "Corporate Services", "manager": null, "roles": [] },
+    { "upn": "emily.braun@contoso.com", "displayName": "Emily Braun", "jobTitle": "Workplace Technology Manager", "businessUnit": "Corporate Services", "manager": "christie.cline@contoso.com", "roles": [] },
+    { "upn": "joni.sherman@contoso.com", "displayName": "Joni Sherman", "jobTitle": "Head of People and Culture", "businessUnit": "People and Culture", "manager": null, "roles": [] },
+    { "upn": "enrico.cattaneo@contoso.com", "displayName": "Enrico Cattaneo", "jobTitle": "HR Systems Lead", "businessUnit": "People and Culture", "manager": "joni.sherman@contoso.com", "roles": [] },
+    { "upn": "alex.wilber@contoso.com", "displayName": "Alex Wilber", "jobTitle": "Head of Collections", "businessUnit": "Finance", "manager": null, "roles": [] },
+    { "upn": "raul.razo@contoso.com", "displayName": "Raul Razo", "jobTitle": "Credit Operations Manager", "businessUnit": "Finance", "manager": "alex.wilber@contoso.com", "roles": [] },
+    { "upn": "allan.deyoung@contoso.com", "displayName": "Allan Deyoung", "jobTitle": "Head of Procurement", "businessUnit": "Finance", "manager": null, "roles": [] },
+    { "upn": "gerhart.moller@contoso.com", "displayName": "Gerhart Moller", "jobTitle": "Procurement Analytics Lead", "businessUnit": "Finance", "manager": "allan.deyoung@contoso.com", "roles": [] },
+    { "upn": "lynne.robbins@contoso.com", "displayName": "Lynne Robbins", "jobTitle": "Head of Sales Operations", "businessUnit": "Sales", "manager": null, "roles": [] },
+    { "upn": "delia.dennis@contoso.com", "displayName": "Delia Dennis", "jobTitle": "Sales Enablement Lead", "businessUnit": "Sales", "manager": "lynne.robbins@contoso.com", "roles": [] },
+    { "upn": "miriam.graham@contoso.com", "displayName": "Miriam Graham", "jobTitle": "Chief Risk Officer", "businessUnit": "Risk Office", "manager": null, "roles": ["council_chair", "council_member"] },
+    { "upn": "adele.vance@contoso.com", "displayName": "Adele Vance", "jobTitle": "AI Governance Lead", "businessUnit": "Risk Office", "manager": "miriam.graham@contoso.com", "roles": ["council_delegate", "council_member"] },
+    { "upn": "debra.berger@contoso.com", "displayName": "Debra Berger", "jobTitle": "Responsible AI Manager", "businessUnit": "Risk Office", "manager": "miriam.graham@contoso.com", "roles": ["council_delegate"] },
+    { "upn": "cameron.white@contoso.com", "displayName": "Cameron White", "jobTitle": "Risk Systems Analyst", "businessUnit": "Risk Office", "manager": "debra.berger@contoso.com", "roles": [] },
+    { "upn": "diego.siciliani@contoso.com", "displayName": "Diego Siciliani", "jobTitle": "Operational Risk Partner", "businessUnit": "Risk Office", "manager": "miriam.graham@contoso.com", "roles": ["business_risk_owner"] },
+    { "upn": "henrietta.mueller@contoso.com", "displayName": "Henrietta Mueller", "jobTitle": "AI Council Secretariat", "businessUnit": "Risk Office", "manager": "miriam.graham@contoso.com", "roles": ["council_secretariat"] },
+    { "upn": "johanna.lorenz@contoso.com", "displayName": "Johanna Lorenz", "jobTitle": "Model Risk Lead", "businessUnit": "Risk Office", "manager": "miriam.graham@contoso.com", "roles": ["model_risk_reviewer"] },
+    { "upn": "lidia.holloway@contoso.com", "displayName": "Lidia Holloway", "jobTitle": "Privacy Officer", "businessUnit": "Privacy Office", "manager": null, "roles": ["privacy_reviewer"] },
+    { "upn": "isaiah.langer@contoso.com", "displayName": "Isaiah Langer", "jobTitle": "Security Architect", "businessUnit": "Security", "manager": null, "roles": ["security_reviewer"] },
+    { "upn": "nestor.wilke@contoso.com", "displayName": "Nestor Wilke", "jobTitle": "Senior Legal Counsel", "businessUnit": "Legal", "manager": null, "roles": ["legal_reviewer"] },
+    { "upn": "patti.fernandez@contoso.com", "displayName": "Patti Fernandez", "jobTitle": "Human Factors Lead", "businessUnit": "Digital Experience", "manager": null, "roles": ["oversight_reviewer"] },
+    { "upn": "pradeep.gupta@contoso.com", "displayName": "Pradeep Gupta", "jobTitle": "Accessibility Lead", "businessUnit": "Digital Experience", "manager": null, "roles": ["accessibility_reviewer"] }
+  ],
+  "declaredConflicts": [
+    { "upn": "isaiah.langer@contoso.com", "initiativeId": "AIG-2026-0999", "reason": "Advised on the vendor selection for this initiative." }
+  ]
+}

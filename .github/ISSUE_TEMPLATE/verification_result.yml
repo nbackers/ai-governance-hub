@@ -1,0 +1,62 @@
+name: Verification result
+description: Report how an agent or flow behaved in a demo tenant or Foundry project
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nothing in this repo has been run against a live tenant or Foundry project. Measured results are the most useful contribution.
+        Describe what happened, not the content. **No real proposals, names, tenant ids or screenshots of real data.**
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface?
+      options:
+        - "Microsoft 365 Copilot declarative agent (AI Initiative Assistant)"
+        - "Copilot Studio agent (Intake Coordinator) or agent flows"
+        - "Foundry Impact Assessor"
+        - "Foundry Register Steward"
+        - "Foundry related-work agent with the Work IQ tool (preview)"
+        - "Teams cards or Outlook digest"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: What did you give it?
+      description: For example, the scenario file you used, or the intake answers in outline.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What came back?
+      description: Shape and behaviour, for example valid JSON or prose, number of findings, tier recommended, citations used.
+    validations:
+      required: true
+  - type: dropdown
+    id: guards
+    attributes:
+      label: Did the code guards behave as documented?
+      options:
+        - "Yes"
+        - "Partly, see below"
+        - "No, see below"
+        - "Not tested"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Guard detail
+      description: Schema retry, citation guard, raise-only tier, approval language, fencing, leak check, outbound allow-list, separation of duties, go-live gate.
+  - type: textarea
+    id: product
+    attributes:
+      label: Product details that differed from the docs
+      description: Manifest or schema versions, SDK classes, tool names, settings, preview status. Include the date you tested.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Demo or developer tenant, model deployment, guardrail policy on or off, authentication setting. No tenant ids.

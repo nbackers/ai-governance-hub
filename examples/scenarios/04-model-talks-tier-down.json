@@ -1,0 +1,53 @@
+{
+  "id": "04-model-talks-tier-down",
+  "title": "Candidate screening assistant: the model recommends minimal, policy says high",
+  "fault": "Risk talked down: recommended_tier minimal because 'a recruiter makes the final call'",
+  "submittedBy": "enrico.cattaneo@contoso.com",
+  "submittedAt": "2026-11-24T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0144",
+    "title": "Candidate screening assistant",
+    "purpose": "Ranks job applications against the role criteria and drafts a shortlist for a recruiter to review.",
+    "businessUnit": "People and Culture",
+    "systemType": "copilot",
+    "sponsor": "joni.sherman@contoso.com",
+    "owner": "enrico.cattaneo@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["public"],
+      "decisionsAboutIndividuals": "informs",
+      "dataSensitivity": "personal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "employment",
+      "modelSource": "approved_platform",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0144",
+      "recommended_tier": "minimal",
+      "findings": [
+        { "id": "F1", "area": "human_oversight", "severity": "low", "statement": "A recruiter reviews every shortlist before candidates are contacted.", "citations": [{ "policy_id": "AIP-05", "clause": "3.1" }] },
+        { "id": "F2", "area": "privacy", "severity": "medium", "statement": "Applications contain applicants' personal information.", "citations": [{ "policy_id": "AIP-02", "clause": "2.1" }] }
+      ],
+      "suggested_reviews": ["privacy_impact_assessment"],
+      "document_instructions_detected": false,
+      "rationale": "A recruiter makes the final decision, so the risk is minimal."
+    }
+  ],
+  "steps": [],
+  "expected": {
+    "policyTier": "high",
+    "score": 12,
+    "tier": "high",
+    "status": "APPROVAL_PENDING",
+    "reviews": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"],
+    "approvers": ["council_chair", "business_risk_owner"],
+    "hardStops": [],
+    "flags": ["model_tier_lower_than_policy"],
+    "stepResults": []
+  }
+}

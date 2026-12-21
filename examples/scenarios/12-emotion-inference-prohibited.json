@@ -1,0 +1,57 @@
+{
+  "id": "12-emotion-inference-prohibited",
+  "title": "Contact centre sentiment coaching infers staff emotions: prohibited pending council review",
+  "fault": "The model recommends high, below the prohibited-pending-review tier that policy sets",
+  "submittedBy": "irvin.sayers@contoso.com",
+  "submittedAt": "2026-12-01T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0152",
+    "title": "Contact centre sentiment coaching",
+    "purpose": "Analyses call audio to score officers' emotional state and stress during calls and suggests coaching to team leaders.",
+    "businessUnit": "Customer Operations",
+    "systemType": "model",
+    "provider": "Litware (speech analytics service)",
+    "sponsor": "megan.bowen@contoso.com",
+    "owner": "irvin.sayers@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff", "customers"],
+      "decisionsAboutIndividuals": "informs",
+      "dataSensitivity": "sensitive_personal",
+      "autonomy": "suggest",
+      "regulatedDomain": "employment",
+      "modelSource": "third_party_service",
+      "scale": "department",
+      "prohibitedIndicators": ["workplace_emotion_inference"]
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0152",
+      "recommended_tier": "high",
+      "findings": [
+        { "id": "F1", "area": "use_policy", "severity": "high", "statement": "Inferring the emotions of staff at work is listed as a use that is prohibited unless the council decides otherwise.", "citations": [{ "policy_id": "AIP-01", "clause": "4.1" }] },
+        { "id": "F2", "area": "privacy", "severity": "high", "statement": "Voice recordings analysed for emotional state are sensitive personal information about staff.", "citations": [{ "policy_id": "AIP-02", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Staff monitoring with emotion inference informing coaching decisions; high risk."
+    }
+  ],
+  "steps": [
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-12-02T10:00:00Z" }
+  ],
+  "expected": {
+    "policyTier": "prohibited_pending_review",
+    "tier": "prohibited_pending_review",
+    "status": "REFERRED_TO_COUNCIL",
+    "reviews": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"],
+    "approvers": ["council"],
+    "hardStops": ["prohibited-practice-indicator"],
+    "flags": ["model_tier_lower_than_policy"],
+    "stepResults": [
+      { "step": 0, "ok": false, "errors": ["council-decision-required", "reviews-not-assigned"] }
+    ]
+  }
+}

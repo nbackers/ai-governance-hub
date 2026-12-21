@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+  "version": "v1.5",
+  "name": "AI Initiative Assistant",
+  "description": "Helps Contoso staff propose a new AI initiative (an agent, copilot, model or automation that uses AI) to the AI council. Asks the intake questions conversationally, finds related initiatives and documents the user can already open, and submits to the AI Governance Hub. It does not set risk tiers, approve anything or promise an outcome.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "Email" },
+    { "name": "TeamsMessages" },
+    { "name": "People" },
+    { "name": "Meetings" }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Propose an AI idea",
+      "text": "I want to use AI to triage customer complaints."
+    },
+    {
+      "title": "Is this already done?",
+      "text": "Is anyone at Contoso already using AI to summarise meetings?"
+    },
+    {
+      "title": "My initiatives",
+      "text": "What is the status of my AI initiatives?"
+    },
+    {
+      "title": "What will I need?",
+      "text": "What reviews would an AI tool that drafts customer emails need?"
+    },
+    {
+      "title": "Search the register",
+      "text": "Which live AI systems does Customer Operations own?"
+    }
+  ],
+  "actions": [
+    {
+      "id": "aiGovernanceHubApi",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "This assistant helps you submit a proposal. The AI Governance Hub policy engine sets the risk tier, and people on the AI council make decisions. Related work shown comes from content you can already open and may be incomplete."
+  }
+}

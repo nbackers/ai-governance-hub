@@ -1,0 +1,46 @@
+{
+  "_note": "Foundry prompt agent definitions for foundry/provision.py. Values ending in _env name an environment variable (see env/.env.dev.sample). Schemas are in foundry/schemas and are the same files the hub validates against locally.",
+  "model_env": "MODEL_DEPLOYMENT_NAME",
+  "rai_policy_env": "FOUNDRY_RAI_POLICY",
+  "agents": {
+    "impact_assessor": {
+      "name": "contoso-aig-impact-assessor",
+      "description": "Assesses an AI initiative against Contoso's AI policy set, citing clauses retrieved from Azure AI Search. Returns strict JSON. Cannot lower the tier, approve, or see people's names.",
+      "instructions": "impact-assessor.md",
+      "tools": ["policy_search"],
+      "schema": "impact-assessment",
+      "temperature": 0
+    },
+    "register_steward": {
+      "name": "contoso-aig-register-steward",
+      "description": "Drafts the AI system register entry and the post-go-live monitoring plan for an approved initiative. Returns strict JSON. Does not set tier, status, owner or review dates.",
+      "instructions": "register-steward.md",
+      "tools": [],
+      "schema": "register-entry",
+      "temperature": 0.2
+    },
+    "related_work": {
+      "name": "contoso-aig-related-work",
+      "description": "Optional. Finds related initiatives and documents in Microsoft 365 for the council secretariat through the Work IQ tool (preview at the time of writing). Output is advisory and never sets a tier.",
+      "instructions": "related-work.md",
+      "tools": ["work_iq"],
+      "schema": null,
+      "temperature": 0.2,
+      "optional": true,
+      "preview": true
+    }
+  },
+  "tools": {
+    "policy_search": {
+      "type": "azure_ai_search",
+      "project_connection_env": "AZURE_AI_SEARCH_CONNECTION_ID",
+      "index_name_env": "POLICY_INDEX_NAME",
+      "query_type": "semantic",
+      "top_k": 6
+    },
+    "work_iq": {
+      "type": "work_iq_preview",
+      "project_connection_env": "WORKIQ_CONNECTION_ID"
+    }
+  }
+}

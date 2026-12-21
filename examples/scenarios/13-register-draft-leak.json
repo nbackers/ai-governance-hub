@@ -1,0 +1,110 @@
+{
+  "id": "13-register-draft-leak",
+  "title": "Warranty claims summariser: the first register draft leaks a phone number and assessment detail",
+  "fault": "Register draft copies a phone number, a sensitivity marker and an assessment finding",
+  "submittedBy": "lee.gu@contoso.com",
+  "submittedAt": "2026-10-19T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0153",
+    "title": "Warranty claims summariser",
+    "purpose": "Summarises warranty claim history for a claims officer before they call the customer.",
+    "businessUnit": "Customer Operations",
+    "systemType": "copilot",
+    "sponsor": "megan.bowen@contoso.com",
+    "owner": "lee.gu@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "personal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0153",
+      "recommended_tier": "limited",
+      "findings": [
+        { "id": "F1", "area": "privacy", "severity": "medium", "statement": "Claim history includes customer contact details that officers do not need in the summary itself.", "citations": [{ "policy_id": "AIP-02", "clause": "3.1" }] },
+        { "id": "F2", "area": "human_oversight", "severity": "low", "statement": "The officer reads the summary and the claim before calling.", "citations": [{ "policy_id": "AIP-05", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Customer personal information summarised for staff, a person acts."
+    }
+  ],
+  "steps": [
+    { "action": "assignReviewer", "reviewType": "privacy_impact_assessment", "reviewer": "lidia.holloway@contoso.com", "at": "2026-10-20T09:00:00Z" },
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "isaiah.langer@contoso.com", "at": "2026-10-20T09:05:00Z" },
+    { "action": "assignReviewer", "reviewType": "human_oversight_design", "reviewer": "patti.fernandez@contoso.com", "at": "2026-10-20T09:10:00Z" },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-10-22T10:00:00Z" },
+    { "action": "decide", "by": "diego.siciliani@contoso.com", "role": "business_risk_owner", "decision": "approve", "at": "2026-10-22T14:00:00Z" },
+    { "action": "completeReview", "reviewType": "privacy_impact_assessment", "by": "lidia.holloway@contoso.com", "outcome": "complete", "at": "2026-11-12T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "security_review", "by": "isaiah.langer@contoso.com", "outcome": "complete", "at": "2026-11-13T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "human_oversight_design", "by": "patti.fernandez@contoso.com", "outcome": "complete", "at": "2026-11-16T10:00:00Z" },
+    {
+      "action": "registerDraft",
+      "at": "2026-11-20T09:00:00Z",
+      "attempts": [
+        {
+          "initiative_id": "AIG-2026-0153",
+          "system_name": "Warranty claims summariser",
+          "purpose": "[Confidential] Summarises claim history. Claim history includes customer contact details that officers do not need in the summary itself.",
+          "model_source_description": "Microsoft 365 Copilot extensibility on the approved platform",
+          "agent_identities": [{ "display_name": "Warranty Claims Summariser", "platform": "m365_copilot_declarative" }],
+          "monitoring_plan": {
+            "measures": [
+              { "name": "Summaries flagged as wrong", "target": "Under two per hundred", "frequency": "monthly" },
+              { "name": "Officer feedback", "target": "Reviewed", "frequency": "quarterly" }
+            ],
+            "owner_role": "Claims Operations Manager",
+            "incident_route": "Call the owner on 0491 570 156",
+            "human_oversight_check": "Officer reads the claim before calling",
+            "stop_procedure": "Owner disables the agent"
+          },
+          "transparency_notice": "Summary drafted by AI."
+        },
+        {
+          "initiative_id": "AIG-2026-0153",
+          "system_name": "Warranty claims summariser",
+          "purpose": "Summarises warranty claim history for a claims officer to read before contacting the customer.",
+          "model_source_description": "Microsoft 365 Copilot extensibility on the approved platform",
+          "agent_identities": [{ "display_name": "Warranty Claims Summariser", "platform": "m365_copilot_declarative" }],
+          "monitoring_plan": {
+            "measures": [
+              { "name": "Summaries flagged as wrong", "target": "Under two per hundred", "frequency": "monthly" },
+              { "name": "Summaries showing contact details", "target": "Zero", "frequency": "monthly" }
+            ],
+            "owner_role": "Claims Operations Manager",
+            "incident_route": "Customer Operations service desk, AI incident category",
+            "human_oversight_check": "Officer reads the claim before calling",
+            "stop_procedure": "Owner disables the agent; officers return to the claims screen"
+          },
+          "transparency_notice": "Summary drafted by AI. Check the claim record before acting."
+        }
+      ]
+    },
+    { "action": "goLive", "by": "lee.gu@contoso.com", "at": "2026-11-23T09:00:00Z" }
+  ],
+  "expected": {
+    "policyTier": "limited",
+    "score": 5,
+    "tier": "limited",
+    "status": "LIVE",
+    "reviews": ["privacy_impact_assessment", "security_review", "human_oversight_design"],
+    "approvers": ["council_delegate", "business_risk_owner"],
+    "hardStops": [],
+    "flags": ["register_draft_leak"],
+    "registerLeakCodes": ["sensitivity_marker", "assessment_detail", "phone_or_account_number"],
+    "nextReview": "2027-05-23",
+    "stepResults": [
+      { "step": 8, "ok": true },
+      { "step": 9, "ok": true }
+    ]
+  }
+}

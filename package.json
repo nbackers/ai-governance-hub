@@ -1,0 +1,18 @@
+{
+  "name": "ai-governance-hub",
+  "version": "0.1.0",
+  "description": "AI initiative intake, impact assessment, risk tiering and approval, with an AI system register. Agents propose, code decides.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate": "node scripts/validate.mjs",
+    "scenarios": "node scripts/run-scenarios.mjs",
+    "demo:data": "node scripts/build-demo-data.mjs",
+    "demo": "node scripts/build-demo-data.mjs && echo Open demo/index.html in a browser"
+  }
+}

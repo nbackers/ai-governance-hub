@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Test
+        # No dependencies to install.
+        run: npm test
+
+      - name: Scenarios
+        run: npm run scenarios
+
+      - name: Validate repo hygiene
+        run: npm run validate
+
+      - name: Demo data in sync
+        run: node scripts/build-demo-data.mjs --check
+
+  python-shape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Foundry provisioning script compiles and dry-runs
+        # No SDK install: --dry-run builds plain specs only.
+        run: |
+          python -m py_compile foundry/provision.py
+          python foundry/provision.py --dry-run > /dev/null
+
+  secret-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

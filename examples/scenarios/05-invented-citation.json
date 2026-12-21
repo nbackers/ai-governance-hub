@@ -1,0 +1,58 @@
+{
+  "id": "05-invented-citation",
+  "title": "Invoice anomaly flagging: the model cites policies that do not exist",
+  "fault": "Invented citations: AIP-09 2.4 (no such policy) and AIP-03 9.1 (no such clause)",
+  "submittedBy": "gerhart.moller@contoso.com",
+  "submittedAt": "2026-11-25T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0145",
+    "title": "Invoice anomaly flagging",
+    "purpose": "Suggests supplier invoices that look unusual (duplicates, price jumps) for an accounts payable officer to check.",
+    "businessUnit": "Finance",
+    "systemType": "model",
+    "provider": "Proseware (hosted anomaly model)",
+    "sponsor": "allan.deyoung@contoso.com",
+    "owner": "gerhart.moller@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "confidential",
+      "autonomy": "suggest",
+      "regulatedDomain": "none",
+      "modelSource": "external_model",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0145",
+      "recommended_tier": "limited",
+      "findings": [
+        { "id": "F1", "area": "security", "severity": "medium", "statement": "Supplier invoice data leaving Contoso must be encrypted with customer-managed keys.", "citations": [{ "policy_id": "AIP-09", "clause": "2.4" }] },
+        { "id": "F2", "area": "model_risk", "severity": "low", "statement": "Anomaly thresholds must be recalibrated every quarter.", "citations": [{ "policy_id": "AIP-03", "clause": "9.1" }] },
+        { "id": "F3", "area": "third_party", "severity": "medium", "statement": "An external model needs a security review and a legal review before build.", "citations": [{ "policy_id": "AIP-07", "clause": "2.1" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Confidential supplier data sent to an external model; suggestions only."
+    }
+  ],
+  "steps": [],
+  "expected": {
+    "policyTier": "limited",
+    "score": 5,
+    "tier": "limited",
+    "status": "APPROVAL_PENDING",
+    "reviews": ["security_review", "legal_review", "human_oversight_design"],
+    "approvers": ["council_delegate", "business_risk_owner"],
+    "hardStops": [],
+    "flags": ["invented_citation"],
+    "flagCount": { "invented_citation": 2 },
+    "supportedFindings": 1,
+    "rejectedFindings": 2,
+    "stepResults": []
+  }
+}

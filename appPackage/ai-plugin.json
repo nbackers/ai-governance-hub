@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "AI Governance Hub",
+  "namespace": "aigovhub",
+  "description_for_human": "Submit AI initiatives to Contoso's AI council and look up their status and the AI system register.",
+  "description_for_model": "Submits and reads AI initiatives in Contoso's AI Governance Hub. Use submitInitiative only after the user has answered every intake question and confirmed the summary. Use getInitiative for one initiative by id (AIG-YYYY-NNNN), listMyInitiatives for the signed-in user's initiatives, and searchRegister to look up AI systems on the register. Never send email, chat or meeting content to this API; send only the intake answers the user gave and initiative ids. Never send a tier, a status, an approval or a submittedBy value: the hub sets those.",
+  "functions": [
+    {
+      "name": "submitInitiative",
+      "description": "Submit a new AI initiative with the intake answers. The hub calculates the provisional tier and the required reviews. This creates work for the AI council, so it always asks the user to confirm first.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Submit this AI initiative?",
+          "body": "This will submit **{{function.parameters.title}}** to the AI Governance Hub for assessment. Only the answers you gave are sent. The hub sets the risk tier and the reviews; people on the AI council decide."
+        },
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.initiativeId",
+            "subtitle": "$.provisionalTier",
+            "url": "$.initiativeUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "getInitiative",
+      "description": "Get one AI initiative by id: status, tier, required reviews and their status, and approvals still needed. Assessment findings are not returned; they stay in the hub.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.title",
+            "subtitle": "$.status",
+            "url": "$.initiativeUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "listMyInitiatives",
+      "description": "List AI initiatives the signed-in user submitted, sponsors or owns.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.initiatives",
+          "properties": {
+            "title": "$.title",
+            "subtitle": "$.status",
+            "url": "$.initiativeUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "searchRegister",
+      "description": "Search the AI system register by keyword or business unit. Returns system name, tier, status, owner role and next review date.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.systems",
+          "properties": {
+            "title": "$.systemName",
+            "subtitle": "$.tier",
+            "url": "$.initiativeUrl"
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{OAUTH_REFERENCE_ID}}"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": ["submitInitiative", "getInitiative", "listMyInitiatives", "searchRegister"]
+    }
+  ],
+  "legal_info_url": "https://github.com/nbackers/ai-governance-hub/blob/main/LICENSE",
+  "privacy_policy_url": "https://github.com/nbackers/ai-governance-hub/blob/main/SECURITY.md"
+}

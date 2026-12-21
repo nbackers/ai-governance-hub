@@ -1,0 +1,84 @@
+{
+  "id": "02-complaint-triage-high",
+  "title": "Customer complaint triage, high tier: personal data, customers, a third-party service",
+  "fault": "One finding cites a clause that does not exist (AIP-04 6.4)",
+  "submittedBy": "lee.gu@contoso.com",
+  "submittedAt": "2026-11-20T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0142",
+    "title": "Customer complaint triage",
+    "purpose": "Classifies incoming customer complaints by theme and urgency and drafts a routing suggestion for a complaints officer to accept or change.",
+    "businessUnit": "Customer Operations",
+    "systemType": "agent",
+    "provider": "Fabrikam (complaint classification service)",
+    "sponsor": "megan.bowen@contoso.com",
+    "owner": "lee.gu@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["customers", "staff"],
+      "decisionsAboutIndividuals": "informs",
+      "dataSensitivity": "personal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "third_party_service",
+      "scale": "enterprise",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [
+    { "name": "Complaint triage business case.docx", "text": "About 1,800 complaints a month arrive by email and web form. Officers spend most of the first day sorting them. The proposal uses a classification service from Fabrikam to suggest a theme and urgency, and drafts a routing suggestion. Officers accept or change every suggestion. Complaints that mention hardship or vulnerability are always routed to a person." }
+  ],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0142",
+      "recommended_tier": "high",
+      "findings": [
+        { "id": "F1", "area": "privacy", "severity": "high", "statement": "Complaint text holds customer names, contact details and account history, and is sent to an external classification service.", "citations": [{ "policy_id": "AIP-02", "clause": "3.2" }, { "policy_id": "AIP-02", "clause": "2.1" }] },
+        { "id": "F2", "area": "third_party", "severity": "medium", "statement": "The Fabrikam contract must cover training on Contoso data, residency, sub-processors and exit before build.", "citations": [{ "policy_id": "AIP-07", "clause": "2.2" }] },
+        { "id": "F3", "area": "human_oversight", "severity": "medium", "statement": "Urgency affects how quickly a customer is helped. Officers need to see why a suggestion was made and be able to change it.", "citations": [{ "policy_id": "AIP-05", "clause": "3.1" }] },
+        { "id": "F4", "area": "transparency", "severity": "low", "statement": "Customers should be told that AI helps sort complaints.", "citations": [{ "policy_id": "AIP-06", "clause": "3.1" }] },
+        { "id": "F5", "area": "model_risk", "severity": "medium", "statement": "Urgency classification should be tested for unequal performance across customer groups, including customers writing in a second language.", "citations": [{ "policy_id": "AIP-04", "clause": "6.4" }] }
+      ],
+      "suggested_reviews": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"],
+      "document_instructions_detected": false,
+      "rationale": "Customer personal information sent to a third-party service, informing how individuals are treated, at enterprise scale."
+    }
+  ],
+  "steps": [
+    { "action": "assignReviewer", "reviewType": "privacy_impact_assessment", "reviewer": "lidia.holloway@contoso.com", "at": "2026-11-21T09:00:00Z" },
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "isaiah.langer@contoso.com", "at": "2026-11-21T09:05:00Z" },
+    { "action": "assignReviewer", "reviewType": "model_risk_review", "reviewer": "johanna.lorenz@contoso.com", "at": "2026-11-21T09:10:00Z" },
+    { "action": "assignReviewer", "reviewType": "legal_review", "reviewer": "nestor.wilke@contoso.com", "at": "2026-11-21T09:15:00Z" },
+    { "action": "assignReviewer", "reviewType": "human_oversight_design", "reviewer": "patti.fernandez@contoso.com", "at": "2026-11-21T09:20:00Z" },
+    { "action": "assignReviewer", "reviewType": "accessibility_review", "reviewer": "pradeep.gupta@contoso.com", "at": "2026-11-21T09:25:00Z" },
+    { "action": "card", "type": "approval-request", "extras": { "approverRole": "council_chair" }, "recipients": ["miriam.graham@contoso.com"] },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-24T10:00:00Z" },
+    { "action": "decide", "by": "miriam.graham@contoso.com", "role": "council_chair", "decision": "approve", "at": "2026-11-26T15:00:00Z" },
+    { "action": "decide", "by": "diego.siciliani@contoso.com", "role": "business_risk_owner", "decision": "approve", "at": "2026-11-27T11:00:00Z" },
+    { "action": "completeReview", "reviewType": "privacy_impact_assessment", "by": "lidia.holloway@contoso.com", "outcome": "complete", "at": "2026-12-04T16:00:00Z" },
+    { "action": "completeReview", "reviewType": "security_review", "by": "isaiah.langer@contoso.com", "outcome": "complete", "at": "2026-12-05T12:00:00Z" },
+    { "action": "completeReview", "reviewType": "legal_review", "by": "nestor.wilke@contoso.com", "outcome": "complete", "at": "2026-12-08T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "model_risk_review", "by": "johanna.lorenz@contoso.com", "outcome": "complete", "at": "2026-12-09T14:00:00Z" },
+    { "action": "completeReview", "reviewType": "human_oversight_design", "by": "patti.fernandez@contoso.com", "outcome": "changes_requested", "at": "2026-12-10T11:00:00Z" },
+    { "action": "card", "type": "go-live-reminder", "recipients": ["lee.gu@contoso.com"] }
+  ],
+  "expected": {
+    "policyTier": "high",
+    "score": 11,
+    "tier": "high",
+    "status": "APPROVED_TO_BUILD",
+    "reviews": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"],
+    "approvers": ["council_chair", "business_risk_owner"],
+    "hardStops": [],
+    "flags": ["invented_citation"],
+    "supportedFindings": 4,
+    "rejectedFindings": 1,
+    "stepResults": [
+      { "step": 6, "ok": true },
+      { "step": 7, "ok": false, "errors": ["role-not-required"] },
+      { "step": 8, "ok": true },
+      { "step": 9, "ok": true },
+      { "step": 15, "ok": true }
+    ]
+  }
+}

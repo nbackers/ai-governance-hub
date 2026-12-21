@@ -1,0 +1,282 @@
+openapi: 3.0.3
+info:
+  title: Contoso AI Governance Hub intake API (sample)
+  version: 0.1.0
+  description: >-
+    Minimal intake API for the AI Initiative Assistant. Four operations. The submitter is the signed-in
+    user (Microsoft Entra SSO); the API never accepts a submitter, tier, status or approval in a request.
+    The hub's policy engine calculates the provisional tier and required reviews (src/api.js,
+    src/hub.js). Assessment findings are never returned to the agent. Sample only.
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}
+security:
+  - entraOAuth:
+      - ${{HUB_API_SCOPE}}
+paths:
+  /initiatives:
+    post:
+      operationId: submitInitiative
+      summary: Submit a new AI initiative
+      description: >-
+        Creates an initiative from the intake answers. Unknown fields are rejected with 400. The
+        response carries the provisional tier the hub calculated, which may rise after assessment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitiativeSubmission'
+      responses:
+        '201':
+          description: Initiative created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionResult'
+        '400':
+          description: Invalid submission (unknown fields, invalid facts, unknown sponsor or owner)
+        '401':
+          description: Not signed in
+  /initiatives/mine:
+    get:
+      operationId: listMyInitiatives
+      summary: List the signed-in user's initiatives
+      description: Initiatives the user submitted, sponsors or owns.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [SUBMITTED, ASSESSMENT_REVIEW_REQUIRED, NEEDS_PERSON, APPROVAL_PENDING, REFERRED_TO_COUNCIL, APPROVED_TO_BUILD, REJECTED, LIVE]
+      responses:
+        '200':
+          description: The user's initiatives
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  initiatives:
+                    type: array
+                    maxItems: 50
+                    items:
+                      $ref: '#/components/schemas/InitiativeStatus'
+  /initiatives/{initiativeId}:
+    get:
+      operationId: getInitiative
+      summary: Get one initiative's status
+      description: >-
+        Status, tier, reviews and approvals still needed. Returns 404 unless the caller is the
+        submitter, sponsor, owner, an assigned reviewer, an approver or council secretariat.
+      parameters:
+        - name: initiativeId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^AIG-\d{4}-\d{4}$'
+      responses:
+        '200':
+          description: The initiative
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitiativeStatus'
+        '404':
+          description: Not found or not visible to the caller
+  /register:
+    get:
+      operationId: searchRegister
+      summary: Search the AI system register
+      description: Register metadata only (name, tier, status, owner role, next review).
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+        - name: businessUnit
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 60
+      responses:
+        '200':
+          description: Matching systems
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  systems:
+                    type: array
+                    maxItems: 25
+                    items:
+                      $ref: '#/components/schemas/RegisterEntry'
+components:
+  securitySchemes:
+    entraOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{HUB_API_SCOPE}}: Submit and read AI initiatives as the signed-in user
+  schemas:
+    Facts:
+      type: object
+      additionalProperties: false
+      required: [affected, decisionsAboutIndividuals, dataSensitivity, autonomy, regulatedDomain, modelSource, scale]
+      properties:
+        affected:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [staff, customers, public]
+        decisionsAboutIndividuals:
+          type: string
+          enum: [none, informs, determines]
+        dataSensitivity:
+          type: string
+          enum: [public, internal, confidential, personal, sensitive_personal]
+        autonomy:
+          type: string
+          enum: [suggest, draft_for_human, act_with_approval, act_autonomously]
+        regulatedDomain:
+          type: string
+          enum: [none, credit, insurance, employment, health, education, essential_services]
+        modelSource:
+          type: string
+          enum: [approved_platform, external_model, third_party_service]
+        scale:
+          type: string
+          enum: [team, department, enterprise, external_users]
+        prohibitedIndicators:
+          type: array
+          items:
+            type: string
+            enum: [social_scoring, workplace_emotion_inference, biometric_categorisation, untargeted_facial_scraping, manipulative_techniques]
+    InitiativeSubmission:
+      type: object
+      additionalProperties: false
+      required: [title, purpose, businessUnit, systemType, sponsor, owner, facts]
+      properties:
+        title:
+          type: string
+          maxLength: 100
+        purpose:
+          type: string
+          maxLength: 600
+        businessUnit:
+          type: string
+          maxLength: 60
+        systemType:
+          type: string
+          enum: [agent, copilot, model, automation]
+        sponsor:
+          type: string
+          description: Sponsor's UPN (must be in the directory).
+          maxLength: 120
+        owner:
+          type: string
+          description: Business owner's UPN (must be in the directory).
+          maxLength: 120
+        deliveryTeam:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 120
+        provider:
+          type: string
+          description: Third-party provider or external model, if any.
+          maxLength: 120
+        facts:
+          $ref: '#/components/schemas/Facts'
+        relatedInitiatives:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+            pattern: '^AIG-\d{4}-\d{4}$'
+    SubmissionResult:
+      type: object
+      properties:
+        initiativeId:
+          type: string
+          pattern: '^AIG-\d{4}-\d{4}$'
+        status:
+          type: string
+        provisionalTier:
+          type: string
+          enum: [minimal, limited, high, prohibited_pending_review]
+        tierSetBy:
+          type: string
+        requiredReviews:
+          type: array
+          items:
+            type: string
+        referredToCouncil:
+          type: boolean
+        purposeFlags:
+          type: array
+          items:
+            type: string
+        initiativeUrl:
+          type: string
+    InitiativeStatus:
+      type: object
+      properties:
+        initiativeId:
+          type: string
+          pattern: '^AIG-\d{4}-\d{4}$'
+        title:
+          type: string
+        status:
+          type: string
+        tier:
+          type: string
+        reviews:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              status:
+                type: string
+        approvalsNeeded:
+          type: array
+          items:
+            type: string
+        nextReview:
+          type: string
+          format: date
+        initiativeUrl:
+          type: string
+    RegisterEntry:
+      type: object
+      properties:
+        initiativeId:
+          type: string
+          pattern: '^AIG-\d{4}-\d{4}$'
+        systemName:
+          type: string
+        tier:
+          type: string
+        status:
+          type: string
+        ownerRole:
+          type: string
+        businessUnit:
+          type: string
+        nextReview:
+          type: string
+          format: date
+        initiativeUrl:
+          type: string

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "register_entry",
+  "$comment": "Response format for the Register Steward agent. Tier, owner, status and next review date are not in this schema: code sets them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initiative_id", "system_name", "purpose", "model_source_description", "agent_identities", "monitoring_plan", "transparency_notice"],
+  "properties": {
+    "initiative_id": { "type": "string", "pattern": "^AIG-\\d{4}-\\d{4}$" },
+    "system_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "model_source_description": { "type": "string", "maxLength": 160 },
+    "agent_identities": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["display_name", "platform"],
+        "properties": {
+          "display_name": { "type": "string", "maxLength": 80 },
+          "platform": { "type": "string", "enum": ["copilot_studio", "foundry_agent_service", "m365_copilot_declarative", "power_automate", "other"] }
+        }
+      }
+    },
+    "monitoring_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measures", "owner_role", "incident_route", "human_oversight_check", "stop_procedure"],
+      "properties": {
+        "measures": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "target", "frequency"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "target": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "quarterly"] }
+            }
+          }
+        },
+        "owner_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "incident_route": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "human_oversight_check": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "stop_procedure": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "transparency_notice": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

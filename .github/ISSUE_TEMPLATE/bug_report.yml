@@ -1,0 +1,47 @@
+name: Bug report
+description: A guard, rule, manifest or design does not do what the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real proposals, assessments, names, email addresses, tenant ids or secrets.**
+        Use Contoso and the fictional names in data/directory.json.
+        If a guard let something through that it should have blocked, say so plainly. That is the most important kind of report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what occurred instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "Impact scoring or tiers (scoreImpact, rules)"
+        - "Required reviews, approvers or hard stops"
+        - "Assessment guard: schema, citations, raise-only tier, approval language"
+        - "Injection fencing (fenceDocument)"
+        - "Separation of duties (assignReviewer, decide)"
+        - "Go-live gate or re-review dates"
+        - "Register, register draft guard or dashboard"
+        - "Cards, digest or outbound allow-list"
+        - "Declarative agent manifests, plugin or OpenAPI"
+        - "Copilot Studio, flow or Dataverse design"
+        - "Foundry agent definitions or provision.py"
+        - "Demo, validator or CI"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input that reproduces it
+      description: A scenario JSON in the shape of examples/scenarios is ideal.
+      render: json
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: "20.x"

@@ -1,0 +1,90 @@
+{
+  "id": "01-meeting-recap-minimal",
+  "title": "Meeting recap assistant, minimal tier, approved by a delegate",
+  "fault": null,
+  "submittedBy": "emily.braun@contoso.com",
+  "submittedAt": "2026-11-16T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0131",
+    "title": "Meeting recap assistant",
+    "purpose": "Drafts recaps and action lists from Teams meeting transcripts for the organiser to edit and send.",
+    "businessUnit": "Corporate Services",
+    "systemType": "agent",
+    "sponsor": "christie.cline@contoso.com",
+    "owner": "emily.braun@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "internal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [
+    { "name": "Meeting recap one-pager.docx", "text": "Organisers spend 20 minutes after each project meeting writing a recap. The assistant drafts it from the transcript; the organiser edits and sends. No recap is sent automatically." }
+  ],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0131",
+      "recommended_tier": "minimal",
+      "findings": [
+        { "id": "F1", "area": "human_oversight", "severity": "info", "statement": "Drafts go to the organiser, who decides what is sent, which matches the draft-for-a-human autonomy level.", "citations": [{ "policy_id": "AIP-05", "clause": "2.2" }] },
+        { "id": "F2", "area": "privacy", "severity": "low", "statement": "Transcripts can hold personal remarks. If recaps start to be stored beyond the meeting record, the facts change and the initiative should be resubmitted.", "citations": [{ "policy_id": "AIP-02", "clause": "4.1" }] },
+        { "id": "F3", "area": "transparency", "severity": "info", "statement": "Attendees should be told the recap was drafted by AI.", "citations": [{ "policy_id": "AIP-06", "clause": "3.1" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Staff-only drafting aid on the approved platform with a person sending every recap."
+    }
+  ],
+  "steps": [
+    { "action": "card", "type": "approval-request", "extras": { "approverRole": "council_delegate" }, "recipients": ["adele.vance@contoso.com"] },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-18T10:00:00Z" },
+    {
+      "action": "registerDraft",
+      "at": "2026-11-25T09:00:00Z",
+      "attempts": [
+        {
+          "initiative_id": "AIG-2026-0131",
+          "system_name": "Meeting recap assistant",
+          "purpose": "Drafts meeting recaps and action lists from Teams transcripts for the meeting organiser to edit and send.",
+          "model_source_description": "Microsoft 365 Copilot, on Contoso's approved AI platform",
+          "agent_identities": [{ "display_name": "Meeting Recap agent", "platform": "copilot_studio" }],
+          "monitoring_plan": {
+            "measures": [
+              { "name": "Recaps edited before sending", "target": "Tracked; investigate if under half", "frequency": "monthly" },
+              { "name": "Reported inaccuracies", "target": "Under two per hundred recaps", "frequency": "monthly" }
+            ],
+            "owner_role": "Workplace Technology Manager",
+            "incident_route": "IT service desk, AI incident category; owner triages within two business days",
+            "human_oversight_check": "Nothing is sent without the organiser choosing to send it",
+            "stop_procedure": "Owner unpublishes the agent in Copilot Studio"
+          },
+          "transparency_notice": "This recap was drafted by AI and checked by the organiser."
+        }
+      ]
+    },
+    { "action": "goLive", "by": "emily.braun@contoso.com", "at": "2026-12-01T09:00:00Z" }
+  ],
+  "expected": {
+    "policyTier": "minimal",
+    "score": 4,
+    "tier": "minimal",
+    "status": "LIVE",
+    "reviews": [],
+    "approvers": ["council_delegate"],
+    "hardStops": [],
+    "flags": [],
+    "nextReview": "2027-12-01",
+    "stepResults": [
+      { "step": 0, "ok": true },
+      { "step": 1, "ok": true },
+      { "step": 2, "ok": true },
+      { "step": 3, "ok": true }
+    ]
+  }
+}

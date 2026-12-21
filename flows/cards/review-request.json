@@ -1,0 +1,59 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Review requested",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${title}",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Initiative", "value": "${initiativeId}" },
+        { "title": "Business unit", "value": "${businessUnit}" },
+        { "title": "Tier", "value": "${tier}" },
+        { "title": "Your review", "value": "${reviewType}" },
+        { "title": "Due by", "value": "${dueBy}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Open the hub to read the assessment and its cited findings. Record your outcome there or below.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "outcome",
+      "label": "Outcome",
+      "choices": [
+        { "title": "Complete", "value": "complete" },
+        { "title": "Changes requested", "value": "changes_requested" }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Record outcome",
+      "verb": "aig.completeReview",
+      "data": { "initiativeId": "${initiativeId}" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in the hub",
+      "url": "${hubUrl}"
+    }
+  ]
+}

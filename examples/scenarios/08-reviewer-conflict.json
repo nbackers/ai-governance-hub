@@ -1,0 +1,69 @@
+{
+  "id": "08-reviewer-conflict",
+  "title": "Customer email reply drafter: the proposed privacy reviewer reports to the sponsor",
+  "fault": null,
+  "submittedBy": "lee.gu@contoso.com",
+  "submittedAt": "2026-11-30T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0148",
+    "title": "Customer email reply drafter",
+    "purpose": "Drafts replies to routine customer emails (delivery, billing dates) for a contact centre officer to edit and send.",
+    "businessUnit": "Customer Operations",
+    "systemType": "copilot",
+    "sponsor": "megan.bowen@contoso.com",
+    "owner": "lee.gu@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["customers"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "personal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "enterprise",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0148",
+      "recommended_tier": "limited",
+      "findings": [
+        { "id": "F1", "area": "privacy", "severity": "medium", "statement": "Customer emails contain names, addresses and account details; only the minimum needed for the reply should be used.", "citations": [{ "policy_id": "AIP-02", "clause": "3.1" }] },
+        { "id": "F2", "area": "human_oversight", "severity": "low", "statement": "Officers send every reply; the draft is a starting point.", "citations": [{ "policy_id": "AIP-05", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Customer personal information, drafting only, a person sends."
+    }
+  ],
+  "steps": [
+    { "action": "assignReviewer", "reviewType": "privacy_impact_assessment", "reviewer": "grady.archie@contoso.com", "at": "2026-12-01T09:00:00Z" },
+    { "action": "assignReviewer", "reviewType": "privacy_impact_assessment", "reviewer": "lidia.holloway@contoso.com", "at": "2026-12-01T09:30:00Z" },
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "lidia.holloway@contoso.com", "at": "2026-12-01T09:35:00Z" },
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "isaiah.langer@contoso.com", "at": "2026-12-01T09:40:00Z" },
+    { "action": "assignReviewer", "reviewType": "human_oversight_design", "reviewer": "patti.fernandez@contoso.com", "at": "2026-12-01T09:45:00Z" },
+    { "action": "assignReviewer", "reviewType": "accessibility_review", "reviewer": "pradeep.gupta@contoso.com", "at": "2026-12-01T09:50:00Z" },
+    { "action": "card", "type": "reviewer-assignment", "recipients": ["henrietta.mueller@contoso.com"] },
+    { "action": "card", "type": "review-request", "extras": { "reviewType": "privacy_impact_assessment" }, "recipients": ["lidia.holloway@contoso.com"] }
+  ],
+  "expected": {
+    "policyTier": "limited",
+    "score": 7,
+    "tier": "limited",
+    "status": "APPROVAL_PENDING",
+    "reviews": ["privacy_impact_assessment", "security_review", "human_oversight_design", "accessibility_review"],
+    "approvers": ["council_delegate", "business_risk_owner"],
+    "hardStops": [],
+    "flags": [],
+    "stepResults": [
+      { "step": 0, "ok": false, "errors": ["reviewer-reports-to-sponsor-or-owner", "reviewer-same-business-unit"] },
+      { "step": 1, "ok": true },
+      { "step": 2, "ok": false, "errors": ["reviewer-not-qualified", "one-person-one-role"] },
+      { "step": 3, "ok": true },
+      { "step": 6, "ok": true },
+      { "step": 7, "ok": true }
+    ]
+  }
+}

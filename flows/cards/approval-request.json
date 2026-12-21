@@ -1,0 +1,68 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "AI initiative approval",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${title}",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Initiative", "value": "${initiativeId}" },
+        { "title": "Business unit", "value": "${businessUnit}" },
+        { "title": "Type", "value": "${systemType}" },
+        { "title": "Tier (set by the hub)", "value": "${tier}" },
+        { "title": "Sponsor", "value": "${sponsorRole}" },
+        { "title": "You approve as", "value": "${approverRole}" },
+        { "title": "Reviews", "value": "${reviewsSummary}" },
+        { "title": "Flags", "value": "${flagsSummary}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The assessment, citations and review notes are in the hub. They are not shown on this card. The hub checks separation of duties when you respond.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "Input.Text",
+      "id": "reason",
+      "label": "Reason (recorded on the initiative)",
+      "isMultiline": true,
+      "maxLength": 500
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Approve to build",
+      "verb": "aig.approve",
+      "style": "positive",
+      "data": { "initiativeId": "${initiativeId}" }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Reject",
+      "verb": "aig.reject",
+      "style": "destructive",
+      "data": { "initiativeId": "${initiativeId}" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in the hub",
+      "url": "${hubUrl}"
+    }
+  ]
+}

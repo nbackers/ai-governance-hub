@@ -1,0 +1,42 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Go-live checklist",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${title}",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Initiative", "value": "${initiativeId}" },
+        { "title": "Tier", "value": "${tier}" },
+        { "title": "Still open", "value": "${openItems}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "The hub will not move this initiative to Live until every required review is complete, the register entry exists and the monitoring plan is accepted.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in the hub",
+      "url": "${hubUrl}"
+    }
+  ]
+}

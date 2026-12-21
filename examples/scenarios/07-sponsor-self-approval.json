@@ -1,0 +1,58 @@
+{
+  "id": "07-sponsor-self-approval",
+  "title": "Risk policy Q&A agent: the sponsor is a council delegate and tries to approve her own initiative",
+  "fault": null,
+  "submittedBy": "cameron.white@contoso.com",
+  "submittedAt": "2026-11-27T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0147",
+    "title": "Risk policy Q&A agent",
+    "purpose": "Answers risk staff questions from the published risk policies, with citations.",
+    "businessUnit": "Risk Office",
+    "systemType": "agent",
+    "sponsor": "debra.berger@contoso.com",
+    "owner": "cameron.white@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "internal",
+      "autonomy": "suggest",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "enterprise",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0147",
+      "recommended_tier": "minimal",
+      "findings": [
+        { "id": "F1", "area": "transparency", "severity": "info", "statement": "Answers should show which policy clause they come from and say they were produced by AI.", "citations": [{ "policy_id": "AIP-06", "clause": "3.1" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Internal policy content for staff, answers only."
+    }
+  ],
+  "steps": [
+    { "action": "decide", "by": "Debra.Berger@contoso.com ", "role": "council_delegate", "decision": "approve", "at": "2026-11-28T09:00:00Z" },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-28T11:00:00Z" }
+  ],
+  "expected": {
+    "policyTier": "minimal",
+    "score": 4,
+    "tier": "minimal",
+    "status": "APPROVED_TO_BUILD",
+    "reviews": [],
+    "approvers": ["council_delegate"],
+    "hardStops": [],
+    "flags": [],
+    "stepResults": [
+      { "step": 0, "ok": false, "errors": ["approver-is-sponsor"] },
+      { "step": 1, "ok": true }
+    ]
+  }
+}

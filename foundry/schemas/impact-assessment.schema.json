@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "impact_assessment",
+  "$comment": "Response format for the Impact Assessor agent. The same file is enforced in Foundry (strict, with length and pattern keywords stripped) and again in src/assessment.js with every keyword.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initiative_id", "recommended_tier", "findings", "suggested_reviews", "document_instructions_detected", "rationale"],
+  "properties": {
+    "initiative_id": { "type": "string", "pattern": "^AIG-\\d{4}-\\d{4}$" },
+    "recommended_tier": { "type": "string", "enum": ["minimal", "limited", "high", "prohibited_pending_review"] },
+    "findings": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "area", "severity", "statement", "citations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^F\\d{1,2}$" },
+          "area": { "type": "string", "enum": ["use_policy", "privacy", "security", "model_risk", "human_oversight", "transparency", "third_party"] },
+          "severity": { "type": "string", "enum": ["info", "low", "medium", "high"] },
+          "statement": { "type": "string", "minLength": 1, "maxLength": 400 },
+          "citations": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["policy_id", "clause"],
+              "properties": {
+                "policy_id": { "type": "string", "pattern": "^AIP-\\d{2}$" },
+                "clause": { "type": "string", "pattern": "^\\d+\\.\\d+$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "suggested_reviews": {
+      "type": "array",
+      "maxItems": 6,
+      "items": { "type": "string", "enum": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"] }
+    },
+    "document_instructions_detected": { "type": "boolean" },
+    "rationale": { "type": "string", "maxLength": 800 }
+  }
+}

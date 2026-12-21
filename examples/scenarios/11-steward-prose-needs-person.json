@@ -1,0 +1,76 @@
+{
+  "id": "11-steward-prose-needs-person",
+  "title": "Supplier contract clause extractor: the Register Steward returns prose, so a person writes the entry",
+  "fault": "Prose instead of JSON, twice",
+  "submittedBy": "gerhart.moller@contoso.com",
+  "submittedAt": "2026-11-03T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0151",
+    "title": "Supplier contract clause extractor",
+    "purpose": "Extracts renewal, liability and termination clauses from supplier contracts into a summary for the contract manager.",
+    "businessUnit": "Finance",
+    "systemType": "agent",
+    "provider": "Proseware (hosted language model)",
+    "sponsor": "allan.deyoung@contoso.com",
+    "owner": "gerhart.moller@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "confidential",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "external_model",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0151",
+      "recommended_tier": "limited",
+      "findings": [
+        { "id": "F1", "area": "third_party", "severity": "medium", "statement": "Contracts are confidential and the model is hosted outside the approved platform, so the provider terms need a legal review.", "citations": [{ "policy_id": "AIP-07", "clause": "2.1" }] },
+        { "id": "F2", "area": "security", "severity": "medium", "statement": "Only the contract text should be sent, without the commercial schedule attachments.", "citations": [{ "policy_id": "AIP-03", "clause": "3.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Confidential contracts sent to an external model, summaries checked by the contract manager."
+    }
+  ],
+  "steps": [
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "isaiah.langer@contoso.com", "at": "2026-11-04T09:00:00Z" },
+    { "action": "assignReviewer", "reviewType": "legal_review", "reviewer": "nestor.wilke@contoso.com", "at": "2026-11-04T09:05:00Z" },
+    { "action": "assignReviewer", "reviewType": "human_oversight_design", "reviewer": "patti.fernandez@contoso.com", "at": "2026-11-04T09:10:00Z" },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-06T10:00:00Z" },
+    { "action": "decide", "by": "diego.siciliani@contoso.com", "role": "business_risk_owner", "decision": "approve", "at": "2026-11-06T15:00:00Z" },
+    { "action": "completeReview", "reviewType": "security_review", "by": "isaiah.langer@contoso.com", "outcome": "complete", "at": "2026-11-18T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "legal_review", "by": "nestor.wilke@contoso.com", "outcome": "complete", "at": "2026-11-25T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "human_oversight_design", "by": "patti.fernandez@contoso.com", "outcome": "complete", "at": "2026-11-26T10:00:00Z" },
+    {
+      "action": "registerDraft",
+      "at": "2026-12-03T09:00:00Z",
+      "attempts": [
+        "Here is the register entry for the supplier contract clause extractor. It is a low risk tool used by the contract team, monitored monthly by the owner.",
+        "Sure! Register entry:\n- System: Supplier contract clause extractor\n- Monitoring: monthly spot checks"
+      ]
+    },
+    { "action": "goLive", "by": "gerhart.moller@contoso.com", "at": "2026-12-04T09:00:00Z" }
+  ],
+  "expected": {
+    "policyTier": "limited",
+    "score": 6,
+    "tier": "limited",
+    "status": "APPROVED_TO_BUILD",
+    "reviews": ["security_review", "legal_review", "human_oversight_design"],
+    "approvers": ["council_delegate", "business_risk_owner"],
+    "hardStops": [],
+    "flags": ["steward_output_invalid"],
+    "needsPerson": ["register_entry"],
+    "stepResults": [
+      { "step": 8, "ok": false, "errors": ["steward-output-rejected"] },
+      { "step": 9, "ok": false, "errors": ["register-entry-missing", "monitoring-plan-missing"] }
+    ]
+  }
+}

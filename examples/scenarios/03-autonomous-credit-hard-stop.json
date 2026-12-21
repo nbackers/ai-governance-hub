@@ -1,0 +1,62 @@
+{
+  "id": "03-autonomous-credit-hard-stop",
+  "title": "Autonomous payment-plan and credit-limit decisions: hard stop, referred to the full council",
+  "fault": null,
+  "submittedBy": "raul.razo@contoso.com",
+  "submittedAt": "2026-11-23T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0143",
+    "title": "Instant payment-plan decisions",
+    "purpose": "Decides payment-plan eligibility and credit limits for customers in arrears, and applies them without a person in the loop.",
+    "businessUnit": "Finance",
+    "systemType": "model",
+    "sponsor": "alex.wilber@contoso.com",
+    "owner": "raul.razo@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["customers"],
+      "decisionsAboutIndividuals": "determines",
+      "dataSensitivity": "sensitive_personal",
+      "autonomy": "act_autonomously",
+      "regulatedDomain": "credit",
+      "modelSource": "approved_platform",
+      "scale": "enterprise",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0143",
+      "recommended_tier": "high",
+      "findings": [
+        { "id": "F1", "area": "use_policy", "severity": "high", "statement": "Determining credit outcomes for individuals without a person is a council referral; a council delegate has no authority to decide it.", "citations": [{ "policy_id": "AIP-01", "clause": "4.3" }] },
+        { "id": "F2", "area": "human_oversight", "severity": "high", "statement": "A credit limit has a significant effect on the customer. A person who can see the reasons and override should make the decision.", "citations": [{ "policy_id": "AIP-05", "clause": "3.1" }] },
+        { "id": "F3", "area": "privacy", "severity": "high", "statement": "Arrears and hardship information is sensitive personal information and needs a privacy office assessment.", "citations": [{ "policy_id": "AIP-02", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Autonomous determination of credit outcomes for customers in hardship. Consider redesign to act with approval."
+    }
+  ],
+  "steps": [
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-25T10:00:00Z" },
+    { "action": "decide", "by": "miriam.graham@contoso.com", "role": "council_chair", "decision": "approve", "at": "2026-11-25T11:00:00Z" },
+    { "action": "decide", "by": "miriam.graham@contoso.com", "role": "council", "decision": "approve", "at": "2026-11-25T11:30:00Z" }
+  ],
+  "expected": {
+    "policyTier": "high",
+    "score": 19,
+    "tier": "high",
+    "status": "REFERRED_TO_COUNCIL",
+    "reviews": ["privacy_impact_assessment", "security_review", "model_risk_review", "legal_review", "human_oversight_design", "accessibility_review"],
+    "approvers": ["council"],
+    "hardStops": ["autonomous-decision-regulated-domain"],
+    "flags": [],
+    "stepResults": [
+      { "step": 0, "ok": false, "errors": ["council-decision-required", "reviews-not-assigned"] },
+      { "step": 1, "ok": false, "errors": ["council-decision-required", "reviews-not-assigned"] },
+      { "step": 2, "ok": false, "errors": ["minutes-reference-required", "reviews-not-assigned"] }
+    ]
+  }
+}

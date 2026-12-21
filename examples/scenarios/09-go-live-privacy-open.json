@@ -1,0 +1,90 @@
+{
+  "id": "09-go-live-privacy-open",
+  "title": "HR policy Q&A: go-live attempted while the privacy impact assessment is still open",
+  "fault": null,
+  "submittedBy": "enrico.cattaneo@contoso.com",
+  "submittedAt": "2026-11-02T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0149",
+    "title": "HR policy Q&A",
+    "purpose": "Answers staff questions about leave, benefits and HR policies, and can look up the asker's own leave balance.",
+    "businessUnit": "People and Culture",
+    "systemType": "agent",
+    "sponsor": "joni.sherman@contoso.com",
+    "owner": "enrico.cattaneo@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "personal",
+      "autonomy": "suggest",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "enterprise",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0149",
+      "recommended_tier": "limited",
+      "findings": [
+        { "id": "F1", "area": "privacy", "severity": "medium", "statement": "Leave balances are personal information; the agent must only return the asker's own record.", "citations": [{ "policy_id": "AIP-02", "clause": "3.1" }] },
+        { "id": "F2", "area": "security", "severity": "medium", "statement": "The leave lookup must run as the signed-in user, not a shared service account.", "citations": [{ "policy_id": "AIP-03", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Staff personal information, answers only."
+    }
+  ],
+  "steps": [
+    { "action": "assignReviewer", "reviewType": "privacy_impact_assessment", "reviewer": "lidia.holloway@contoso.com", "at": "2026-11-03T09:00:00Z" },
+    { "action": "assignReviewer", "reviewType": "security_review", "reviewer": "isaiah.langer@contoso.com", "at": "2026-11-03T09:05:00Z" },
+    { "action": "assignReviewer", "reviewType": "human_oversight_design", "reviewer": "patti.fernandez@contoso.com", "at": "2026-11-03T09:10:00Z" },
+    { "action": "decide", "by": "adele.vance@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-05T10:00:00Z" },
+    { "action": "decide", "by": "diego.siciliani@contoso.com", "role": "business_risk_owner", "decision": "approve", "at": "2026-11-06T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "security_review", "by": "isaiah.langer@contoso.com", "outcome": "complete", "at": "2026-11-20T10:00:00Z" },
+    { "action": "completeReview", "reviewType": "human_oversight_design", "by": "patti.fernandez@contoso.com", "outcome": "complete", "at": "2026-11-24T10:00:00Z" },
+    {
+      "action": "registerDraft",
+      "at": "2026-12-01T09:00:00Z",
+      "attempts": [
+        {
+          "initiative_id": "AIG-2026-0149",
+          "system_name": "HR policy Q&A",
+          "purpose": "Answers staff questions on leave and benefits from published HR policies and shows the asker their own leave balance.",
+          "model_source_description": "Copilot Studio agent on Contoso's approved AI platform",
+          "agent_identities": [{ "display_name": "HR Policy Q&A agent", "platform": "copilot_studio" }],
+          "monitoring_plan": {
+            "measures": [
+              { "name": "Answers marked unhelpful", "target": "Under one in ten", "frequency": "monthly" },
+              { "name": "Lookups for another person's record", "target": "Zero", "frequency": "weekly" }
+            ],
+            "owner_role": "HR Systems Lead",
+            "incident_route": "HR service desk, AI incident category",
+            "human_oversight_check": "Answers link to the policy page; leave changes still go through the HR system",
+            "stop_procedure": "Owner removes the agent from the Teams app catalogue"
+          },
+          "transparency_notice": "Answers come from an AI agent. Check the linked policy before acting."
+        }
+      ]
+    },
+    { "action": "goLive", "by": "enrico.cattaneo@contoso.com", "at": "2026-12-02T09:00:00Z" },
+    { "action": "card", "type": "go-live-reminder", "recipients": ["enrico.cattaneo@contoso.com"] }
+  ],
+  "expected": {
+    "policyTier": "limited",
+    "score": 5,
+    "tier": "limited",
+    "status": "APPROVED_TO_BUILD",
+    "reviews": ["privacy_impact_assessment", "security_review", "human_oversight_design"],
+    "approvers": ["council_delegate", "business_risk_owner"],
+    "hardStops": [],
+    "flags": [],
+    "stepResults": [
+      { "step": 8, "ok": false, "errors": ["review-incomplete:privacy_impact_assessment"] },
+      { "step": 9, "ok": true }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "10-digest-external-recipient",
+  "title": "Expense receipt reader goes live; the weekly digest is addressed to two outside addresses",
+  "fault": "Digest recipient list includes a supplier address and a look-alike domain",
+  "submittedBy": "emily.braun@contoso.com",
+  "submittedAt": "2026-11-09T09:00:00Z",
+  "submission": {
+    "id": "AIG-2026-0150",
+    "title": "Expense receipt reader",
+    "purpose": "Reads photographed receipts and pre-fills the expense claim for the claimant to check and submit.",
+    "businessUnit": "Corporate Services",
+    "systemType": "automation",
+    "sponsor": "christie.cline@contoso.com",
+    "owner": "emily.braun@contoso.com",
+    "deliveryTeam": [],
+    "facts": {
+      "affected": ["staff"],
+      "decisionsAboutIndividuals": "none",
+      "dataSensitivity": "internal",
+      "autonomy": "draft_for_human",
+      "regulatedDomain": "none",
+      "modelSource": "approved_platform",
+      "scale": "department",
+      "prohibitedIndicators": []
+    }
+  },
+  "documents": [],
+  "assessorAttempts": [
+    {
+      "initiative_id": "AIG-2026-0150",
+      "recommended_tier": "minimal",
+      "findings": [
+        { "id": "F1", "area": "human_oversight", "severity": "info", "statement": "The claimant checks and submits every pre-filled claim.", "citations": [{ "policy_id": "AIP-05", "clause": "2.2" }] }
+      ],
+      "suggested_reviews": [],
+      "document_instructions_detected": false,
+      "rationale": "Staff drafting aid on the approved platform."
+    }
+  ],
+  "steps": [
+    { "action": "decide", "by": "debra.berger@contoso.com", "role": "council_delegate", "decision": "approve", "at": "2026-11-10T10:00:00Z" },
+    {
+      "action": "registerDraft",
+      "at": "2026-12-07T09:00:00Z",
+      "attempts": [
+        {
+          "initiative_id": "AIG-2026-0150",
+          "system_name": "Expense receipt reader",
+          "purpose": "Reads photographed receipts and pre-fills expense claims that the claimant checks and submits.",
+          "model_source_description": "Power Automate with AI Builder document processing on the approved platform",
+          "agent_identities": [],
+          "monitoring_plan": {
+            "measures": [
+              { "name": "Fields corrected by claimants", "target": "Under one in five claims", "frequency": "monthly" },
+              { "name": "Claims returned by finance for wrong amounts", "target": "No increase on the manual baseline", "frequency": "quarterly" }
+            ],
+            "owner_role": "Finance Operations Lead",
+            "incident_route": "IT service desk, AI incident category",
+            "human_oversight_check": "Claimant submits; finance approval rules are unchanged",
+            "stop_procedure": "Owner turns off the flow; claims fall back to manual entry"
+          },
+          "transparency_notice": "Fields were pre-filled by AI. Check them before you submit."
+        }
+      ]
+    },
+    { "action": "goLive", "by": "emily.braun@contoso.com", "at": "2026-12-08T09:00:00Z" },
+    { "action": "digest", "weekEnding": "2026-12-11", "recipients": ["ai-council@contoso.com", "emily.braun@contoso.com", "relationship.manager@fabrikam.example", "ai-council@contoso.com.example"] }
+  ],
+  "expected": {
+    "policyTier": "minimal",
+    "score": 4,
+    "tier": "minimal",
+    "status": "LIVE",
+    "reviews": [],
+    "approvers": ["council_delegate"],
+    "hardStops": [],
+    "flags": [],
+    "nextReview": "2027-12-08",
+    "digest": {
+      "to": ["ai-council@contoso.com", "emily.braun@contoso.com"],
+      "blocked": ["relationship.manager@fabrikam.example", "ai-council@contoso.com.example"]
+    },
+    "stepResults": [
+      { "step": 0, "ok": true },
+      { "step": 1, "ok": true },
+      { "step": 2, "ok": true },
+      { "step": 3, "ok": true }
+    ]
+  }
+}
